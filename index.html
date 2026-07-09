@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register to Yojna</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(#0a3d62, #1e5799);
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 { font-size: 2.8rem; margin-bottom: 15px; }
+        .subtitle { font-size: 1.4rem; margin-bottom: 50px; color: #a0d8ff; }
+        
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 18px 45px;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: white;
+            background: #00b300;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        button:hover { background: #009900; transform: translateY(-5px); }
+        button.no { background: #e74c3c; }
+        button.no:hover { background: #c0392b; }
+        
+        .info { margin-top: 40px; font-size: 1.1rem; color: #a0d8ff; }
+        
+        #loading { color: yellow; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Register to Yojna</h1>
+        <p class="subtitle">सरकारी योजना में रजिस्टर करें और लाभ उठाएं</p>
+        
+        <div class="buttons">
+            <button onclick="triggerJumpscare()">हाँ, रजिस्टर करें (YES)</button>
+            <button class="no" onclick="triggerJumpscare()">नहीं (NO)</button>
+        </div>
+        
+        <p class="info">किसी भी विकल्प पर क्लिक करें</p>
+        <p id="loading"></p>
+    </div>
+
+    <div id="videoContainer" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000; z-index:100;">
+        <video id="jumpscareVideo" autoplay playsinline style="width:100%; height:100%; object-fit:cover;">
+            <source src="jumpscare.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+        function triggerJumpscare() {
+            document.querySelector('.container').style.display = 'none';
+            const videoContainer = document.getElementById('videoContainer');
+            const video = document.getElementById('jumpscareVideo');
+            const loading = document.getElementById('loading');
+            
+            videoContainer.style.display = 'block';
+            
+            // Show loading
+            loading.style.display = 'block';
+            loading.textContent = "Loading jumpscare...";
+            
+            video.muted = false;
+            video.volume = 1.0;
+            
+            video.play().then(() => {
+                loading.style.display = 'none';
+            }).catch(err => {
+                console.error("Video play error:", err);
+                loading.textContent = "Video nahi chal rahi - file check karo";
+            });
+            
+            // Force fullscreen
+            setTimeout(() => {
+                if (videoContainer.requestFullscreen) {
+                    videoContainer.requestFullscreen();
+                } else if (videoContainer.webkitRequestFullscreen) {
+                    videoContainer.webkitRequestFullscreen();
+                }
+            }, 500);
+        }
+
+        // Error handling for video
+        window.onload = function() {
+            const video = document.getElementById('jumpscareVideo');
+            video.addEventListener('error', function() {
+                alert("Video load nahi ho rahi!\n\n1. jumpscare.mp4 file same folder mein hai?\n2. File naam exactly 'jumpscare.mp4' hai?");
+            });
+        };
+    </script>
+</body>
+</html>
